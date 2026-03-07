@@ -1,4 +1,5 @@
 import type { LoginSchema, SignupSchema, UserSchema } from '~~/shared/schemas/user';
+import type { UserStateSchema } from '~~/shared/schemas/user-state';
 
 export interface AuthService {
   me(): Promise<UserSchema | null>;
@@ -7,6 +8,11 @@ export interface AuthService {
   logout(): Promise<void>;
 }
 
+export interface UserService {
+  getState(): Promise<UserStateSchema>;
+}
+
 export interface DataGateway {
   getAuthService(): AuthService;
+  getUserService(): UserService;
 }

@@ -1,47 +1,28 @@
 import { useLocalStorage } from '@vueuse/core';
 import type { AuthService } from '~~/lib/api';
 import type { LoginSchema, SignupSchema, UserSchema } from '~~/shared/schemas/user';
-
-const currentUserSerializer = {
-  read: (v: string): UserSchema | null => {
-    if (!v) return null;
-    try {
-      const parsed = JSON.parse(v);
-      return parsed && typeof parsed === 'object' ? parsed : null;
-    } catch {
-      return null;
-    }
-  },
-  write: (v: UserSchema | null): string => (v ? JSON.stringify(v) : ''),
-};
+import { objectSerializer } from './_utils';
+import type { LocalDB } from './_db';
 
 export class AuthServiceImpl implements AuthService {
-  private users: Ref<UserSchema[]>;
-  private currentUser: Ref<UserSchema | null>;
-
-  constructor() {
-    this.users = useLocalStorage('app-name__users', []);
-    this.currentUser = useLocalStorage<UserSchema | null>('app-name__currentUser', null, {
-      serializer: currentUserSerializer,
-    });
-  }
+  constructor(private db: LocalDB) {}
 
   me(): Promise<UserSchema | null> {
-    const value = this.currentUser.value;
+    const value = this.db.currentUser.value;
     return Promise.resolve(value);
   }
 
   login(params: LoginSchema): Promise<void> {
-    const user = this.users.value.find((user) => user.email === params.email);
+    const user = this.db.users.value.find((user) => user.email === params.email);
     if (!user) {
       throw new Error('User not found');
     }
-    this.currentUser.value = user;
+    this.db.currentUser.value = user;
     return Promise.resolve();
   }
 
   signup(params: SignupSchema): Promise<void> {
-    const existingUser = this.users.value.find((user) => user.email === params.email);
+    const existingUser = this.db.users.value.find((user) => user.email === params.email);
     if (existingUser) {
       throw new Error('User already exists');
     }
@@ -53,13 +34,17 @@ export class AuthServiceImpl implements AuthService {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
-    this.users.value.push(user);
-    this.currentUser.value = user;
+    this.db.users.value.push(user);
+    this.db.currentUser.value = user;
+    this.db.userStates.value.push({
+      userId: user.id,
+      isOnboarded: false,
+    });
     return Promise.resolve();
   }
 
   logout(): Promise<void> {
-    this.currentUser.value = null;
+    this.db.currentUser.value = null;
     return Promise.resolve();
   }
 }

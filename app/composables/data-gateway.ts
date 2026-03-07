@@ -1,7 +1,7 @@
 import { DataGatewayImpl as LocalDataGatewayImpl } from '~/services/local-impl';
 import type { DataGateway } from '~~/lib/api';
 
-export async function useDataGateway(): Promise<DataGateway> {
+export function useDataGateway(): DataGateway {
   const dataGatewayConfig = useAppConfig().dataGateway;
 
   if (dataGatewayConfig.implementation === 'local') {
