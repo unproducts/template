@@ -15,11 +15,16 @@ export default defineNuxtConfig({
   imports: {
     dirs: ['coladas'],
   },
+  routeRules: {
+    '/login': { appMiddleware: 'guest-only' },
+    '/signup': { appMiddleware: 'guest-only' },
+    '/': { appMiddleware: 'authenticated-only' },
+  },
   modules: [
     '@nuxtjs/tailwindcss',
     '@nuxtjs/google-fonts',
     // 'shadcn-nuxt' // TODO: remove this once shadcn-nuxt is released further.
-    './app/modules/shad-corrector',
+    './modules/shad-corrector',
     '@peterbud/nuxt-query',
   ],
   nuxtQuery: {

@@ -10,6 +10,7 @@ defineProps<{
   };
 }>();
 const { isMobile } = useSidebar();
+const { mutate: logout } = useLogoutMutation();
 </script>
 <template>
   <ShadSidebarMenu>
@@ -72,7 +73,7 @@ const { isMobile } = useSidebar();
             </ShadDropdownMenuItem>
           </ShadDropdownMenuGroup>
           <ShadDropdownMenuSeparator />
-          <ShadDropdownMenuItem>
+          <ShadDropdownMenuItem @click="logout">
             <LogOut />
             Log out
           </ShadDropdownMenuItem>

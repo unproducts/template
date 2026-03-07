@@ -1,6 +1,9 @@
-import type { DataGateway } from "~~/lib/api";
+import type { AuthService, DataGateway } from '~~/lib/api';
+import { AuthServiceImpl } from './auth-service';
 
 export class DataGatewayImpl implements DataGateway {
-  constructor() {
+  constructor() {}
+  getAuthService(): AuthService {
+    return new AuthServiceImpl();
   }
 }
