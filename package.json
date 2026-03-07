@@ -8,7 +8,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "format": "prettier --write .",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "install-component": "pnpm dlx shadcn-vue@latest add"
   },
   "dependencies": {
     "@internationalized/date": "^3.7.0",

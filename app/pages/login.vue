@@ -1,7 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+definePageMeta({
+  layout: false,
+});
+</script>
 
 <template>
-  <div>
-    <h1>Login</h1>
+  <div class="flex min-h-svh w-full items-center justify-center p-6 md:p-10 bg-zinc-50">
+    <LoginForm />
   </div>
 </template>
