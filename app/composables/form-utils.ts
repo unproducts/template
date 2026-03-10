@@ -69,8 +69,8 @@ export function useSubForm<T>(props: {
  * - validate() calls the subform’s validate() from the parent submit flow, and expands if invalid.
  * - reportErrors() opens the accordion on error.
  */
-type AccordionFormRef = { validate: () => Promise<{ valid: boolean }>; preview: string };
-export function useAccordionForm(props: { formRef: TemplateRef<AccordionFormRef> | Ref<AccordionFormRef> }) {
+export type AccordionFormTemplateRef = { validate: () => Promise<{ valid: boolean }>; preview: string };
+export function useAccordionForm(props: { formRef: TemplateRef<AccordionFormTemplateRef> | Ref<AccordionFormTemplateRef> }) {
   const accordionModel = ref<string | string[]>();
   const accordionKey = useId();
   const hasErrors = ref(false);
