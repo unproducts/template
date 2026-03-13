@@ -5,7 +5,7 @@ import { CUSTOM_FORM_ERRORS_INJECTION_KEY, FORM_ITEM_INJECTION_KEY } from './inj
 export function useFormField() {
   const fieldContext = inject(FieldContextKey);
   const fieldItemContext = inject(FORM_ITEM_INJECTION_KEY);
-  const customFormErrors = inject(CUSTOM_FORM_ERRORS_INJECTION_KEY);
+  const customFormErrors = inject(CUSTOM_FORM_ERRORS_INJECTION_KEY, ref<Partial<Record<string, string | undefined>>>({}));
 
   if (!fieldContext) throw new Error('useFormField should be used within <FormField>');
 
