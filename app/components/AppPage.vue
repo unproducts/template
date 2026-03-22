@@ -9,10 +9,11 @@ defineProps<{
 
 <template>
   <header class="flex h-8 mt-4 shrink-0 items-center gap-2">
-    <div class="flex items-center gap-2 px-4">
-      <ShadSidebarTrigger class="-ml-1 text-stone-900" />
+    <div class="flex items-center gap-2 px-4 text-stone-900">
+      <ShadSidebarTrigger class="-ml-1" />
       <ShadSeparator orientation="vertical" class="mr-2 h-4" />
-      <span class="text-xl font-bold text-stone-900">{{ title }}</span>
+      <component :is="icon" />
+      <span class="text-xl font-bold">{{ title }}</span>
     </div>
   </header>
   <section class="w-full h-full p-4">

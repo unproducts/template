@@ -3,9 +3,7 @@ import tailwindcssAnimate from 'tailwindcss-animate';
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ['selector', '[data-mode="dark"]'],
-  content: [
-    './app/**/*.vue',
-  ],
+  content: ['./app/**/*.vue'],
   theme: {
     container: {
       center: true,
@@ -20,17 +18,17 @@ export default {
       },
       colors: {
         stone: {
-          '50': '#f7fde8',
-          '100': '#ecfacd',
-          '200': '#d9f5a1',
-          '300': '#bfec6a',
-          '400': '#a4df3c',
-          '500': '#77b01a',
-          '600': '#669d13',
-          '700': '#4e7813',
-          '800': '#405f15',
-          '900': '#375116',
-          '950': '#1b2c07',
+          '50': '#f3faf7',
+          '100': '#d7f0e8',
+          '200': '#aee1d0',
+          '300': '#77c8b0',
+          '400': '#52af96',
+          '500': '#39937c',
+          '600': '#2b7665',
+          '700': '#265f52',
+          '800': '#224d44',
+          '900': '#20413a',
+          '950': '#0e2522',
         },
         sidebar: {
           DEFAULT: 'hsl(var(--sidebar-background))',
